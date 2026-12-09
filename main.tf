@@ -20,5 +20,15 @@ resource "azurerm_automation_schedule" "automation_schedules" {
       occurrence = monthly_occurrence.value.occurrence
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
